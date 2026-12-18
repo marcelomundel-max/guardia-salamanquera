@@ -1,0 +1,242 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#151212"><title>Mi Atril · Prueba de repertorios</title><style>*{box-sizing:border-box}body{background:#151212;color:#f5ead8;font:17px system-ui;margin:0}main{max-width:760px;margin:auto;padding:18px}h1{font-size:26px;color:#e5b875}button,input,textarea{font:inherit;color:inherit;background:#302525;border:1px solid #70534a;border-radius:9px;padding:12px}button{cursor:pointer;min-height:46px}button.primary{background:#e5b875;color:#201511;font-weight:bold}input,textarea{width:100%;margin:6px 0}textarea{min-height:240px} .row{display:flex;gap:6px;align-items:center;margin:8px 0}.name{flex:1;text-align:left}small{color:#c9ad94}#lyrics{white-space:pre-wrap;line-height:1.45;overflow:auto;flex:1;padding:10px 4px}#stage{height:100dvh;display:flex;flex-direction:column;padding:12px;max-width:850px;margin:auto}#stage[hidden], [hidden]{display:none!important}.bar{display:flex;gap:6px;justify-content:space-between;flex-wrap:wrap}#stage h2{margin:8px 0;color:#e5b875}a{color:#e5b875}#stage.immersive .bar,#stage.immersive #songTitle,#stage.immersive #next{display:none}#stage.immersive #lyrics{padding:4px;overflow:auto}.cue{display:block;font-size:.4em;font-weight:700;color:#e5b875;line-height:1.4;margin-top:.65em}.cuebuttons{display:flex;flex-wrap:wrap;gap:5px}.cuebuttons button{font-size:13px;padding:6px;min-height:36px}.helpblock{border-top:1px solid #493831;padding:10px 0}.helpblock h2{font-size:19px;color:#e5b875;margin:8px 0}.helpblock p{line-height:1.55}.helpexample{background:#211a19;padding:12px;border-radius:8px;font-size:23px}.helpexample small{display:block;color:#e5b875;font-size:12px;margin-top:8px}.band-profile{display:flex;align-items:center;gap:12px;margin:16px 0}.band-profile>div{flex:1;min-width:0}.band-profile h2{font-size:22px;line-height:1.2;margin:0 0 5px;overflow-wrap:anywhere}.band-profile p{margin:0;color:#c9ad94;font-size:15px}.band-profile img{width:76px;height:76px;object-fit:contain;border-radius:8px;flex-shrink:0}#home h1{margin:0}#home>p{margin:10px 0}.import-panel{border:1px solid #70534a;border-radius:10px;padding:14px;margin:12px 0;background:#211a19}.import-panel label{display:block;margin:8px 0}.import-panel .permission{display:flex;align-items:flex-start;gap:8px;font-size:15px}.import-panel .permission input{width:auto;flex-shrink:0;margin-top:5px}.import-panel button{width:100%;margin:5px 0}.import-panel p{line-height:1.4;margin:10px 0;overflow-wrap:anywhere}.import-panel small{display:block}.import-panel button:disabled{opacity:.5;cursor:default}.import-panel input:disabled{opacity:.65}
+select{font:inherit;color:inherit;background:#302525;border:1px solid #70534a;border-radius:9px;padding:11px;width:100%;min-width:0;min-height:46px}
+.preview-note{border:1px solid #70534a;border-radius:9px;padding:9px 12px;background:#211a19}.preview-note small{display:block;margin-top:3px}
+.set-panel{padding:14px;background:#211a19;border:1px solid #493831;border-radius:10px;margin:12px 0}.set-panel label{display:block;margin-bottom:6px;color:#e5b875}.actions{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.actions span{display:contents}.actions button{flex:1 1 auto;padding:10px;font-size:15px}.set-panel .actions button{flex:0 1 auto}#namePanel{margin-top:12px;padding-top:12px;border-top:1px solid #493831}
+.filters,.classification{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:6px 0 12px}.filters select{font-size:14px;padding:8px}.classification label{font-size:15px}#listHeading{font-size:21px;color:#e5b875;margin:18px 0 6px;overflow-wrap:anywhere}
+.song-row{display:flex;gap:5px;align-items:stretch;margin:8px 0}.song-row .name{min-width:0;overflow-wrap:anywhere}.song-row .name small,.pick-row small{display:block;font-size:12px;color:#c9ad94;margin-top:3px}.icon-button{flex:0 0 39px;padding:7px 3px;min-height:46px}.song-row button:disabled,button:disabled{opacity:.45;cursor:default}.pick-row{display:flex;align-items:center;gap:12px;padding:13px;border:1px solid #70534a;border-radius:9px;margin:8px 0;background:#302525}.pick-row input{width:22px;height:22px;flex:none;accent-color:#e5b875}.pick-row span{min-width:0;overflow-wrap:anywhere}.pick-footer{position:sticky;bottom:0;padding:10px 0;background:#151212}.pick-footer button{width:100%}
+@media(max-width:390px){main{padding:12px}.icon-button{flex-basis:35px}.song-row{gap:4px}.name{padding:9px}.classification{grid-template-columns:1fr}}
+</style><main id="home" hidden><div class="row"><svg viewBox="0 0 100 100" width="64" height="64" aria-hidden="true"><rect width="100" height="100" rx="22" fill="#251d19"/><g stroke="#e5b875" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 22 H80 L72 58 H28 Z M50 58 V85 M50 72 L30 85 M50 72 L70 85"/><path d="M37 34 H63 M37 42 H63 M37 50 H55"/></g></svg><h1 style="flex:1">Mi Atril</h1><button onclick="openSettings()" aria-label="Configuración">⚙</button></div><div class="preview-note"><strong>Prueba de repertorios</strong><small>Los cambios quedan separados de tu Mi Atril actual.</small></div><div class="band-profile"><img id="bandLogo" hidden alt="Logo de la agrupación"><div><h2 id="bandName"></h2><p id="songCount"></p></div></div><section class="set-panel">
+<label for="setSelect">Repertorio</label><select id="setSelect" onchange="switchSet(this.value)"></select>
+<div class="actions"><button onclick="showName('new')">＋ Nuevo repertorio</button><span id="setActions" hidden><button onclick="showName('rename')">Renombrar</button><button onclick="deleteSet()">Eliminar repertorio</button></span></div>
+<div id="namePanel" hidden><label id="setNameLabel" for="setName">Nombre</label><input id="setName" maxlength="80" onkeydown="if(event.key==='Enter')saveName()"><button class="primary" onclick="saveName()">Guardar</button> <button onclick="hideName()">Cancelar</button></div>
+</section>
+<div class="actions"><button id="stageBtn" class="primary" onclick="start(0)">Modo escenario</button><button id="addSongBtn" onclick="edit(-1)">＋ Agregar tema</button><button id="addExisting" onclick="openPicker()" hidden>Agregar desde el general</button></div>
+<p><button onclick="openHelp(true)">ⓘ Cómo usar el atril</button></p>
+<h2 id="listHeading"></h2><input id="search" aria-label="Buscar canción por título" placeholder="Buscar canción" oninput="render()">
+<div class="filters"><select id="genreFilter" aria-label="Filtrar por género" onchange="render()"></select><select id="rhythmFilter" aria-label="Filtrar por ritmo" onchange="render()"></select></div>
+<small id="viewCount"></small><div id="list"></div><hr><button onclick="backup()">Exportar respaldo</button> <button onclick="document.getElementById('file').click()">Importar respaldo</button><input hidden type="file" id="file" accept=".json" onchange="restore(this)"><p><small id="status">Los cambios se guardan solo en la prueba. Exportá un respaldo de prueba si querés conservarlos.</small></p></main><main id="settings" hidden><button onclick="closeSettings()">← Volver</button><h1>Configuración</h1><label>Nombre de la agrupación o solista<input id="bandInput" maxlength="100"></label><label>Cantantes (uno por línea, hasta 6)<textarea id="singerInput" style="min-height:110px"></textarea></label><label>Logo opcional<input type="file" id="logoInput" accept="image/png,image/jpeg,image/webp" onchange="chooseLogo(this)"></label><button onclick="pendingLogo='';$('logoInput').value='';$('logoStatus').textContent='Sin logo'">Quitar logo</button><p id="logoStatus"></p><button class="primary" onclick="saveSettings()">Guardar configuración</button></main><main id="help" hidden><button onclick="openHelp(false)">← Volver al repertorio</button><h1>Cómo usar el atril</h1><p>Tu repertorio, listo para ensayar y subir al escenario.</p><div class="helpblock"><h2>1. Repertorio general</h2><p>Es tu biblioteca de canciones. Cada letra existe una sola vez. Agregá un tema, asignale género y ritmo si querés, y usá los filtros para encontrarlo. Si editás una canción, el cambio se refleja en todas tus listas.</p></div><div class="helpblock"><h2>2. Repertorios de ocasión</h2><p>Creá un repertorio con un nombre, seleccioná Agregar desde el general y elegí las canciones. Movelas con las flechas para ordenar el show. Quitar una canción de una lista no la elimina del general; borrar una lista tampoco.</p><p>Modo escenario reproduce todo el repertorio seleccionado en su orden, independientemente de los filtros de búsqueda. El repertorio general se ordena por título.</p></div><div class="helpblock"><h2>3. Indicá quién canta</h2><p>En el editor, ubicá el cursor antes de la estrofa y tocá el botón del cantante, dúo o Todos. No selecciones texto que quieras conservar.</p><p>También podés escribir indicaciones entre corchetes, por ejemplo:</p><div class="helpexample"><small>Cantante 1 - Cantante 2</small><div>Primera estrofa...</div><small>Todos</small><div>Estribillo...</div></div><p>En el escenario las indicaciones aparecen en dorado y más pequeñas que la letra.</p></div><div class="helpblock"><h2>4. Ajustá el desplazamiento</h2><p>En el editor configurá la duración en segundos: 180 equivale a 3 minutos. Un valor mayor hace que la letra avance más lentamente. Probalo durante un ensayo y ajustalo a tu versión.</p></div><div class="helpblock"><h2>5. Usá el modo escenario</h2><p>Modo escenario abre el primer tema; tocar el título de una canción abre ese tema directamente. A− y A+ ajustan el tamaño de la letra.</p><p>▶ Desplazar inicia el movimiento automático y oculta los controles. Tocá la letra para mostrarlos u ocultarlos nuevamente. Usá Pausa para detener el movimiento.</p><p>Podés desplazar la letra manualmente cuando está en pausa. Usá Anterior y Siguiente, o deslizá horizontalmente: hacia la izquierda para avanzar y hacia la derecha para retroceder. Lista vuelve al repertorio.</p></div><div class="helpblock"><h2>6. Guardá y compartí tu repertorio</h2><p>Exportar respaldo descarga un JSON de prueba con todas las canciones, género, ritmo, repertorios y orden. No lo importes en la versión actual de Mi Atril.</p><p>Importar respaldo acepta tanto el formato anterior de Mi Atril como el nuevo formato de prueba. Reemplaza solamente los datos de esta prueba.</p></div><div class="helpblock"><h2>7. Tocá sin internet</h2><p>La prueba guarda los datos localmente y permite usar el escenario sin internet mientras la página permanezca abierta. Esta prueba no se instala ni modifica el caché de la aplicación actual. Cada dispositivo guarda su propio repertorio: no hay sincronización automática.</p><p>No borres los datos del sitio sin tener un respaldo. Las actualizaciones de la aplicación requieren conexión.</p></div><div class="helpblock"><h2>8. Pantalla siempre encendida</h2><p>Al entrar en modo escenario, el atril solicita mantener la pantalla encendida, incluso si el desplazamiento automático está en pausa. Al volver al repertorio, se libera esta función y el celular recupera su comportamiento habitual.</p><p>El ahorro de batería o las restricciones del dispositivo pueden impedirlo. Comprobá esta función antes de una actuación.</p></div><button onclick="openHelp(false)">← Volver al repertorio</button></main><main id="editor" hidden><button onclick="closeEdit()">← Volver</button><h1 id="editorHeading">Editar canción</h1><label>Título<input id="titleInput"></label><div class="classification"><label>Género (opcional)<input id="genreInput" list="genreOptions" maxlength="80" placeholder="Ej. Folklore, rock, jazz"><datalist id="genreOptions"></datalist></label><label>Ritmo / tipo (opcional)<input id="rhythmInput" list="rhythmOptions" maxlength="80" placeholder="Ej. Zamba, chacarera, balada"><datalist id="rhythmOptions"></datalist></label></div><p><small>En esta prueba el importador de URL está desactivado para no consumir tus importaciones. Podés pegar una letra o importar tu respaldo.</small></p><div class="cuebuttons" id="cueButtons"></div><label>Letra<textarea id="textInput" placeholder="Pegá aquí la letra de tu versión"></textarea></label><label>Duración del desplazamiento (segundos)<input id="duration" type="number" min="10" max="1800" value="180"></label><button class="primary" id="editorSave" onclick="saveEdit()">Guardar</button> <button id="deleteBtn" onclick="removeSong()">Eliminar del general</button><p><a id="importSource" target="_blank" rel="noopener noreferrer" hidden>Consultar fuente original</a></p><p><a id="source" target="_blank" rel="noopener">Buscar letra en internet</a></p></main><section id="stage" hidden><div class="bar"><button onclick="exitStage()">← Lista</button><small id="count"></small><button onclick="resize(-2)">A−</button><button onclick="resize(2)">A+</button></div><h2 id="songTitle"></h2><div id="lyrics"></div><div class="bar"><button onclick="move(-1)">◀ Anterior</button><button id="play" onclick="toggleScroll()">▶ Desplazar</button><button onclick="move(1)">Siguiente ▶</button></div><small id="next"></small></section><main id="picker" hidden><button onclick="closePicker()">← Volver</button><h1 id="pickerHeading">Agregar canciones</h1><input id="picksearch" aria-label="Buscar canción" placeholder="Buscar canción" oninput="renderPicker()"><div class="filters"><select id="pickgenreFilter" aria-label="Filtrar por género" onchange="renderPicker()"></select><select id="pickrhythmFilter" aria-label="Filtrar por ritmo" onchange="renderPicker()"></select></div><div id="pickerList"></div><div class="pick-footer"><button id="pickSave" class="primary" onclick="savePicker()">Agregar canciones</button></div></main><script>
+const MODEL_KEY='mi-atril-repertorios-prueba-v2';
+const PROFILE_KEY='mi-atril-repertorios-prueba-profile';
+const FONT_KEY='mi-atril-repertorios-prueba-font';
+const $=id=>document.getElementById(id);
+const track=()=>{};
+const analyticsChoice=()=>{};
+let songs=[],idx=0,editing=null,font=30,timer=null,lock=null;
+let profile={band:'',singers:[],logo:''},pendingLogo='';
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('es').trim();
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cleanLabel=s=>typeof s==='string'?s.trim().slice(0,80):'';
+function cleanSong(s,id){
+ if(!s||typeof s.title!=='string'||typeof s.lyrics!=='string'||!Number.isFinite(s.duration)||s.duration<10)throw Error('Canción inválida');
+ let v={id,title:s.title,lyrics:s.lyrics,duration:s.duration,genre:cleanLabel(s.genre),rhythm:cleanLabel(s.rhythm)};
+ if(typeof s.sourceUrl==='string'&&safeHttps(s.sourceUrl))v.sourceUrl=s.sourceUrl;
+ return v;
+}
+function fromLegacy(raw){
+ if(!Array.isArray(raw))throw Error('Respaldo inválido');
+ const library=raw.map(s=>cleanSong(s,uid()));
+ const sets=library.length?[{id:uid(),name:'Repertorio actual',songIds:library.map(s=>s.id)}]:[];
+ return {version:2,songs:library,sets,activeSet:sets[0]?.id||null};
+}
+function validateModel(raw){
+ if(Array.isArray(raw))return fromLegacy(raw);
+ if(!raw||raw.version!==2||!Array.isArray(raw.songs)||!Array.isArray(raw.sets))throw Error('Formato inválido');
+ const ids=new Set();
+ const library=raw.songs.map(s=>{if(typeof s?.id!=='string'||!s.id||ids.has(s.id))throw Error('Identificador inválido');ids.add(s.id);return cleanSong(s,s.id)});
+ const setIds=new Set();
+ const sets=raw.sets.map(s=>{
+  if(typeof s?.id!=='string'||!s.id||setIds.has(s.id)||!cleanLabel(s.name)||!Array.isArray(s.songIds)||s.songIds.some(id=>!ids.has(id))||new Set(s.songIds).size!==s.songIds.length)throw Error('Repertorio inválido');
+  setIds.add(s.id);return {id:s.id,name:cleanLabel(s.name),songIds:s.songIds.slice()};
+ });
+ return {version:2,songs:library,sets,activeSet:setIds.has(raw.activeSet)?raw.activeSet:null};
+}
+let model={version:2,songs:[],sets:[],activeSet:null},storageWarning='';
+function initModel(){
+ try{
+  const saved=localStorage.getItem(MODEL_KEY);
+  if(saved!==null){model=validateModel(JSON.parse(saved));return}
+  const legacy=localStorage.getItem('guardia-v1');
+  if(legacy!==null)model=fromLegacy(JSON.parse(legacy));
+  localStorage.setItem(MODEL_KEY,JSON.stringify(model));
+ }catch(e){storageWarning='No se pudo leer o guardar el repertorio de prueba. Tu repertorio original no fue modificado. Importá un respaldo válido si necesitás recuperarlo.'}
+}
+try{
+ const saved=localStorage.getItem(PROFILE_KEY)||localStorage.getItem('mi-atril-profile-v1');
+ if(saved){let p=JSON.parse(saved);profile={band:typeof p.band==='string'?p.band:'',singers:Array.isArray(p.singers)?p.singers.filter(s=>typeof s==='string').slice(0,6):[],logo:typeof p.logo==='string'?p.logo:''}}
+ else if(localStorage.getItem('guardia-v1')!==null)profile={band:'La Guardia Salamanquera',singers:['Marce','Dani','Hernán'],logo:''};
+ font=Number(localStorage.getItem(FONT_KEY)||localStorage.getItem('guardia-font'))||30;
+}catch(e){}
+function commit(next){
+ try{localStorage.setItem(MODEL_KEY,JSON.stringify(next));model=next;storageWarning='';$('status').textContent='Cambios guardados en la prueba.';return true}
+ catch(e){alert('No se pudo guardar el cambio. Se conserva la última versión guardada. Exportá un respaldo antes de continuar.');return false}
+}
+function change(fn){let next=clone(model);fn(next);if(!commit(next))return false;render();return true}
+const active=()=>model.sets.find(s=>s.id===model.activeSet)||null;
+function getView(){
+ const set=active();
+ if(!set)return model.songs.slice().sort((a,b)=>a.title.localeCompare(b.title,'es',{sensitivity:'base'}));
+ const byId=new Map(model.songs.map(s=>[s.id,s]));return set.songIds.map(id=>byId.get(id)).filter(Boolean);
+}
+function switchSet(id){
+ if(id&&!model.sets.some(s=>s.id===id))return;
+ if(change(m=>m.activeSet=id||null)){hideName();resetFilters('');render()}else render();
+}
+function fillChoices(el,field,placeholder){
+ const before=el.value;
+ const values=new Map();
+ model.songs.forEach(s=>{const value=s[field];if(value&&!values.has(norm(value)))values.set(norm(value),value)});
+ el.replaceChildren(new Option(placeholder,''));
+ [...values].sort((a,b)=>a[1].localeCompare(b[1],'es')).forEach(([k,v])=>el.add(new Option(v,k)));
+ if(values.has(before)||before==='__empty')el.value=before;
+ if(model.songs.some(s=>!s[field])){el.add(new Option('Sin clasificar','__empty'));if(before==='__empty')el.value=before;}
+}
+function fillDatalist(id,field){
+ const el=$(id);el.replaceChildren();
+ const values=new Set(model.songs.map(s=>s[field]).filter(Boolean));
+ [...values].sort((a,b)=>a.localeCompare(b,'es')).forEach(v=>{let o=document.createElement('option');o.value=v;el.append(o)});
+}
+function matches(s,prefix=''){
+ const q=norm($(prefix+'search').value),genre=$(prefix+'genreFilter').value,rhythm=$(prefix+'rhythmFilter').value;
+ const mt=(val,want)=>!want||(want==='__empty'?!val:norm(val)===want);
+ return norm(s.title).includes(q)&&mt(s.genre,genre)&&mt(s.rhythm,rhythm);
+}
+function resetFilters(prefix){$(prefix+'search').value='';$(prefix+'genreFilter').value='';$(prefix+'rhythmFilter').value=''}
+function renderProfile(){
+ $('bandName').textContent=profile.band||'Mi Atril';$('bandLogo').hidden=!profile.logo;
+ if(profile.logo)$('bandLogo').src=profile.logo;else $('bandLogo').removeAttribute('src');
+ $('songCount').textContent=model.songs.length+(model.songs.length===1?' canción':' canciones')+' en el repertorio general';
+}
+function makeButton(label,fn,cls='',aria=''){
+ const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;if(cls)b.className=cls;if(aria)b.setAttribute('aria-label',aria);return b;
+}
+function render(){
+ renderProfile();const set=active();
+ const selector=$('setSelect');selector.replaceChildren(new Option('Repertorio general',''));
+ for(const s of model.sets)selector.add(new Option(s.name+' ('+s.songIds.length+')',s.id));
+ selector.value=model.activeSet||'';
+ $('setActions').hidden=!set;
+ $('listHeading').textContent=set?set.name:'Repertorio general';
+ $('addExisting').hidden=!set;
+ $('stageBtn').textContent='Modo escenario';$('stageBtn').disabled=!getView().length;
+ $('addSongBtn').textContent='＋ Agregar tema';
+ fillChoices($('genreFilter'),'genre','Todos los géneros');fillChoices($('rhythmFilter'),'rhythm','Todos los ritmos');
+ songs=getView();
+ const visible=songs.map((s,i)=>({s,i})).filter(({s})=>matches(s));
+ $('viewCount').textContent=visible.length+' de '+songs.length+(songs.length===1?' canción':' canciones');
+ const list=$('list');list.replaceChildren();
+ if(!songs.length){list.textContent=set?'Este repertorio está vacío. Agregá canciones desde el general.':'Todavía no hay canciones. Agregá tu primer tema.';return}
+ if(!visible.length){list.textContent='No hay canciones que coincidan con los filtros.';return}
+ const filtered=visible.length!==songs.length;
+ for(const {s,i} of visible){
+  const row=document.createElement('div');row.className='song-row';
+  const name=makeButton('',()=>start(i),'name');
+  const title=document.createElement('span');title.textContent=(set?(i+1)+'. ':'')+s.title+(s.lyrics?'':' · sin letra');name.append(title);
+  if(s.genre||s.rhythm){const meta=document.createElement('small');meta.textContent=[s.genre,s.rhythm].filter(Boolean).join(' · ');name.append(meta)}
+  row.append(name);
+  if(set){
+   const up=makeButton('↑',()=>reorder(i,-1),'icon-button','Subir '+s.title),down=makeButton('↓',()=>reorder(i,1),'icon-button','Bajar '+s.title);
+   up.disabled=i===0||filtered;down.disabled=i===songs.length-1||filtered;row.append(up,down);
+   row.append(makeButton('−',()=>detach(s.id),'icon-button','Quitar '+s.title+' de este repertorio'));
+  }
+  row.append(makeButton('✎',()=>edit(i),'icon-button','Editar '+s.title));list.append(row);
+ }
+ if(storageWarning)$('status').textContent=storageWarning;
+}
+function reorder(i,d){
+ let set=active();if(!set)return;
+ const j=i+d;if(j<0||j>=set.songIds.length)return;
+ change(m=>{const ids=m.sets.find(s=>s.id===set.id).songIds;[ids[i],ids[j]]=[ids[j],ids[i]]});
+}
+let nameMode='';
+function showName(mode){
+ nameMode=mode;$('namePanel').hidden=false;$('setNameLabel').textContent=mode==='new'?'Nombre del nuevo repertorio':'Nuevo nombre';
+ $('setName').value=mode==='rename'?active()?.name||'':'';$('setName').focus();
+}
+function hideName(){$('namePanel').hidden=true;nameMode=''}
+function saveName(){
+ const name=cleanLabel($('setName').value);
+ if(!name)return alert('Ingresá un nombre.');
+ if(model.sets.some(s=>norm(s.name)===norm(name)&&(nameMode==='new'||s.id!==model.activeSet))||norm(name)==='repertorio general')return alert('Ya existe un repertorio con ese nombre.');
+ let ok=false;
+ if(nameMode==='new'){const id=uid();ok=change(m=>{m.sets.push({id,name,songIds:[]});m.activeSet=id})}
+ else if(nameMode==='rename'&&active())ok=change(m=>m.sets.find(s=>s.id===m.activeSet).name=name);
+ if(ok){hideName();resetFilters('');render()}
+}
+function deleteSet(){
+ const set=active();if(!set)return;
+ if(confirm('¿Eliminar "'+set.name+'"? Las canciones permanecerán en el repertorio general.')){
+  if(change(m=>{m.sets=m.sets.filter(s=>s.id!==set.id);m.activeSet=null})){hideName();resetFilters('');render()}
+ }
+}
+function detach(id){
+ const set=active();if(!set)return;
+ const song=model.songs.find(s=>s.id===id);
+ if(confirm('¿Quitar "'+song?.title+'" de este repertorio? Se conservará en el general.'))change(m=>{const s=m.sets.find(s=>s.id===set.id);s.songIds=s.songIds.filter(x=>x!==id)});
+}
+let picked=new Set(),pickerFor=null;
+function openPicker(){
+ const set=active();if(!set)return;
+ pickerFor=set.id;picked=new Set();resetFilters('pick');$('pickerHeading').textContent='Agregar a '+set.name;
+ $('home').hidden=true;$('picker').hidden=false;renderPicker();window.scrollTo(0,0);
+}
+function closePicker(){picked.clear();pickerFor=null;$('picker').hidden=true;$('home').hidden=false;render();window.scrollTo(0,0)}
+function renderPicker(){
+ const set=model.sets.find(s=>s.id===pickerFor);if(!set)return;
+ fillChoices($('pickgenreFilter'),'genre','Todos los géneros');fillChoices($('pickrhythmFilter'),'rhythm','Todos los ritmos');
+ const existing=new Set(set.songIds),el=$('pickerList');el.replaceChildren();
+ const candidates=model.songs.slice().sort((a,b)=>a.title.localeCompare(b.title,'es',{sensitivity:'base'})).filter(s=>!existing.has(s.id)&&matches(s,'pick'));
+ if(!candidates.length)el.textContent='No hay canciones disponibles con estos filtros.';
+ for(const s of candidates){
+  const row=document.createElement('label');row.className='pick-row';const box=document.createElement('input');box.type='checkbox';box.checked=picked.has(s.id);box.onchange=()=>{box.checked?picked.add(s.id):picked.delete(s.id);pickerCount()};
+  const desc=document.createElement('span');desc.textContent=s.title;if(s.genre||s.rhythm){const meta=document.createElement('small');meta.textContent=[s.genre,s.rhythm].filter(Boolean).join(' · ');desc.append(meta)}
+  row.append(box,desc);el.append(row);
+ }
+ pickerCount();
+}
+function pickerCount(){$('pickSave').textContent='Agregar '+picked.size+(picked.size===1?' canción':' canciones');$('pickSave').disabled=!picked.size}
+function savePicker(){
+ const set=model.sets.find(s=>s.id===pickerFor);if(!set||!picked.size)return;
+ const valid=new Set(model.songs.map(s=>s.id));
+ if(change(m=>{const s=m.sets.find(s=>s.id===pickerFor);for(const id of picked)if(valid.has(id)&&!s.songIds.includes(id))s.songIds.push(id)}))closePicker();
+}
+let editorSource='';
+function safeHttps(raw){try{const u=new URL(raw);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
+function setEditorSource(source){editorSource=safeHttps(source);const a=$('importSource');a.hidden=!editorSource;if(editorSource)a.href=editorSource;else a.removeAttribute('href')}
+function edit(i){
+ renderCues();editing=i<0?null:songs[i]?.id||null;
+ const s=model.songs.find(s=>s.id===editing)||{title:'',lyrics:'',duration:180,genre:'',rhythm:''};
+ setEditorSource(s.sourceUrl||'');$('titleInput').value=s.title;$('textInput').value=s.lyrics;$('duration').value=s.duration;$('genreInput').value=s.genre;$('rhythmInput').value=s.rhythm;
+ fillDatalist('genreOptions','genre');fillDatalist('rhythmOptions','rhythm');
+ $('editorHeading').textContent=editing?'Editar canción':'Agregar canción';
+ $('deleteBtn').hidden=!editing;$('source').href='https://www.google.com/search?q='+encodeURIComponent(s.title+' letra');
+ $('home').hidden=true;$('editor').hidden=false;window.scrollTo(0,0);
+}
+function closeEdit(){$('editor').hidden=true;$('home').hidden=false;render();window.scrollTo(0,0)}
+function canonical(field,value){const v=cleanLabel(value);return model.songs.find(s=>norm(s[field])===norm(v))?.[field]||v}
+function saveEdit(){
+ const title=$('titleInput').value.trim();if(!title)return alert('Ingresá un título.');
+ const id=editing||uid(),s={id,title,lyrics:$('textInput').value,duration:Math.max(10,Math.min(1800,Number($('duration').value)||180)),genre:canonical('genre',$('genreInput').value),rhythm:canonical('rhythm',$('rhythmInput').value)};
+ if(editorSource)s.sourceUrl=editorSource;
+ if(change(m=>{const i=m.songs.findIndex(x=>x.id===id);if(i>=0)m.songs[i]=s;else{m.songs.push(s);const set=m.sets.find(x=>x.id===m.activeSet);if(set)set.songIds.push(id)}}))closeEdit();
+}
+function removeSong(){
+ if(!editing)return;
+ const s=model.songs.find(x=>x.id===editing),count=model.sets.filter(x=>x.songIds.includes(editing)).length;
+ if(!s||!confirm('¿Eliminar "'+s.title+'" definitivamente del repertorio general'+(count?' y de '+count+' repertorio(s) de ocasión':'')+'?'))return;
+ if(change(m=>{m.songs=m.songs.filter(x=>x.id!==editing);m.sets.forEach(x=>x.songIds=x.songIds.filter(id=>id!==editing))}))closeEdit();
+}
+function backup(){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(model,null,2)],{type:'application/json'}));a.download='mi-atril-repertorios-prueba-v2.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+async function restore(input){
+ try{const file=input.files[0];if(!file)return;const raw=JSON.parse(await file.text());const next=validateModel(raw);
+ if(confirm('¿Reemplazar solamente los datos de esta prueba? Tu Mi Atril actual no se modificará.')){if(commit(next)){resetFilters('');render()}}}
+ catch(e){alert('Respaldo inválido. No se reemplazó ningún dato.')}finally{input.value=''}
+}
+
+function openSettings(){$('bandInput').value=profile.band;$('singerInput').value=profile.singers.join('\n');pendingLogo=profile.logo||'';$('logoStatus').textContent=pendingLogo?'Logo guardado':'Sin logo';$('logoInput').value='';$('home').hidden=true;$('settings').hidden=false;window.scrollTo(0,0)}function closeSettings(){$('settings').hidden=true;$('home').hidden=false;render()}async function chooseLogo(input){const f=input.files[0];if(!f)return;if(!['image/png','image/jpeg','image/webp'].includes(f.type)||f.size>5000000){$('logoStatus').textContent='Elegí una imagen PNG, JPEG o WebP de hasta 5 MB.';return}try{const bitmap=await createImageBitmap(f);const c=document.createElement('canvas'),scale=Math.min(1,320/Math.max(bitmap.width,bitmap.height));c.width=Math.max(1,Math.round(bitmap.width*scale));c.height=Math.max(1,Math.round(bitmap.height*scale));c.getContext('2d').drawImage(bitmap,0,0,c.width,c.height);bitmap.close();pendingLogo=c.toDataURL('image/webp',.85);$('logoStatus').textContent='Logo preparado'}catch(e){$('logoStatus').textContent='No se pudo abrir la imagen'}}function saveSettings(){const singers=[...new Set($('singerInput').value.split('\n').map(x=>x.trim()).filter(Boolean))];if(singers.length>6||singers.some(x=>x.length>40||/[\[\]]/.test(x))){alert('Ingresá hasta 6 nombres de hasta 40 caracteres, sin corchetes.');return}const next={band:$('bandInput').value.trim(),singers,logo:pendingLogo};try{localStorage.setItem(PROFILE_KEY,JSON.stringify(next));profile=next;closeSettings()}catch(e){alert('No se pudo guardar la configuración.')}}function renderCues(){const el=$('cueButtons');el.replaceChildren();const names=profile.singers;const labels=[...names];for(let i=0;i<names.length;i++)for(let j=i+1;j<names.length;j++)labels.push(names[i]+' - '+names[j]);labels.push('Todos');for(const label of labels){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=()=>insertCue(label);el.append(b)}}function openHelp(open){$('home').hidden=open;$('help').hidden=!open;window.scrollTo(0,0)}
+function insertCue(n){let t=$('textInput'),a=t.selectionStart,b=t.selectionEnd,v=t.value;let p=(a>0&&v[a-1]!=='\n'?'\n':'')+'['+n+']\n';t.setRangeText(p,a,b,'end');t.focus()}function renderLyrics(value){let el=$('lyrics');el.replaceChildren();let re=/\[([^\]\n]+)\]/g,last=0,m;while((m=re.exec(value))){el.append(document.createTextNode(value.slice(last,m.index)));let cue=document.createElement('span');cue.className='cue';cue.textContent=m[1];el.append(cue);last=re.lastIndex;if(value[last]==='\n')last++;}el.append(document.createTextNode(value.slice(last)))}
+async function wake(){try{if(navigator.wakeLock&&!lock)lock=await navigator.wakeLock.request('screen')}catch(e){}}function start(i){if(!songs.length){alert("Agregá una canción primero.");return}idx=i;$('home').hidden=true;$('stage').hidden=false;show();wake();track("stage_open");}function show(){stop();let s=songs[idx];$('songTitle').textContent=s.title;$('count').textContent=(idx+1)+' / '+songs.length;renderLyrics(s.lyrics||'Letra pendiente de cargar.');$('lyrics').style.fontSize=font+'px';$('lyrics').scrollTop=0;$('next').textContent=songs[idx+1]?'Siguiente: '+songs[idx+1].title:'Fin del repertorio'}function move(d){if(songs[idx+d]){idx+=d;show()}}function stop(){$('stage').classList.remove('immersive');clearInterval(timer);timer=null;$('play').textContent='▶ Desplazar'}function toggleScroll(){if(timer){stop();return}let el=$('lyrics');$('stage').classList.add('immersive');let distance=el.scrollHeight-el.clientHeight;if(distance<=0){stop();return;}track('auto_scroll_start');let start=performance.now(),from=el.scrollTop,rate=distance/(songs[idx].duration*1000);$('play').textContent='Ⅱ Pausa';timer=setInterval(()=>{el.scrollTop=from+(performance.now()-start)*rate;if(el.scrollTop>=distance-1)stop()},40)}function resize(d){font=Math.max(18,Math.min(60,font+d));$('lyrics').style.fontSize=font+'px';try{localStorage.setItem(FONT_KEY,font)}catch(e){}}function exitStage(){if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});stop();if(lock){lock.release();lock=null}$('stage').hidden=true;$('home').hidden=false}document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('stage').hidden){if(lock?.released)lock=null;wake()}});$('lyrics').addEventListener('click',()=>{if(timer||$('stage').classList.contains('immersive')){$('stage').classList.toggle('immersive');}});let x=0,y=0;$('lyrics').addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY},{passive:true});$('lyrics').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1)},{passive:true});document.addEventListener('keydown',e=>{if(!$('stage').hidden){if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)}});
+initModel();$("home").hidden=false;render();if(storageWarning)$("status").textContent=storageWarning;
+</script>
